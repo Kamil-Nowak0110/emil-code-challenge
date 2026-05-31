@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: emil
+          POSTGRES_PASSWORD: emil_secret
+          POSTGRES_DB: emil_claims
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      DATABASE_URL: postgresql://emil:emil_secret@localhost:5432/emil_claims
+      FUNNEL_ADMIN_API_KEY: ci-test-api-key
+      NODE_ENV: development
+      DB_SYNCHRONIZE: 'true'
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - run: npm ci
+
+      - name: Test claim service
+        run: npm run test --workspace=services/claim-service
+
+      - name: Test claim widget
+        run: npm run test --workspace=apps/claim-widget
+
+      - name: Build all packages
+        run: npm run build

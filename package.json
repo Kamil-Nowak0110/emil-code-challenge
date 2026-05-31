@@ -1,0 +1,29 @@
+{
+  "name": "emil-claims-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "EMIL Group take-home: Claim Service, embeddable funnel widget, and funnel designer",
+  "workspaces": [
+    "services/claim-service",
+    "apps/claim-widget",
+    "apps/funnel-designer"
+  ],
+  "scripts": {
+    "dev:api": "npm run start:dev --workspace=services/claim-service",
+    "dev:widget": "npm run dev --workspace=apps/claim-widget",
+    "dev:designer": "npm run dev --workspace=apps/funnel-designer",
+    "dev:all": "concurrently -n api,designer,widget -c blue,magenta,green \"npm run dev:api\" \"npm run dev:designer\" \"npm run dev:widget\"",
+    "test": "npm run test --workspace=services/claim-service && npm run test --workspace=apps/claim-widget",
+    "build": "npm run build --workspaces --if-present",
+    "build:widget": "npm run build --workspace=apps/claim-widget",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down",
+    "db:reset": "npm run db:reset --workspace=services/claim-service"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

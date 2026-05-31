@@ -1,0 +1,87 @@
+syntax = "proto3";
+
+package claim;
+
+service ClaimService {
+  rpc CreateClaim (CreateClaimRequest) returns (ClaimResponse);
+  rpc GetClaim (GetClaimRequest) returns (ClaimResponse);
+  rpc ListClaims (ListClaimsRequest) returns (ListClaimsResponse);
+  rpc UpdateClaim (UpdateClaimRequest) returns (ClaimResponse);
+  rpc DeleteClaim (DeleteClaimRequest) returns (DeleteClaimResponse);
+  rpc TransitionClaim (TransitionClaimRequest) returns (ClaimResponse);
+}
+
+enum ClaimStatus {
+  CLAIM_STATUS_UNSPECIFIED = 0;
+  OPEN = 1;
+  IN_REVIEW = 2;
+  CLOSED = 3;
+}
+
+message ClaimResponse {
+  string id = 1;
+  string user_id = 2;
+  string policy_number = 3;
+  string incident_date = 4;
+  string description = 5;
+  ClaimStatus status = 6;
+  string claim_type = 7;
+  string contact_email = 8;
+  string contact_phone = 9;
+  string metadata = 10;
+  string created_at = 11;
+  string updated_at = 12;
+}
+
+message CreateClaimRequest {
+  string user_id = 1;
+  string policy_number = 2;
+  string incident_date = 3;
+  string description = 4;
+  string claim_type = 5;
+  string contact_email = 6;
+  string contact_phone = 7;
+  string metadata = 8;
+}
+
+message GetClaimRequest {
+  string id = 1;
+}
+
+message ListClaimsRequest {
+  string user_id = 1;
+  ClaimStatus status = 2;
+  int32 page = 3;
+  int32 limit = 4;
+}
+
+message ListClaimsResponse {
+  repeated ClaimResponse claims = 1;
+  int32 total = 2;
+  int32 page = 3;
+  int32 limit = 4;
+}
+
+message UpdateClaimRequest {
+  string id = 1;
+  optional string policy_number = 2;
+  optional string incident_date = 3;
+  optional string description = 4;
+  optional string claim_type = 5;
+  optional string contact_email = 6;
+  optional string contact_phone = 7;
+  optional string metadata = 8;
+}
+
+message DeleteClaimRequest {
+  string id = 1;
+}
+
+message DeleteClaimResponse {
+  bool success = 1;
+}
+
+message TransitionClaimRequest {
+  string id = 1;
+  ClaimStatus target_status = 2;
+}

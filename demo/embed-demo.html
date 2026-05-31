@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Allianz-style Portal — Claim Widget Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      background: linear-gradient(180deg, #0a0f1a 0%, #0f172a 100%);
+      color: white;
+      padding: 0 2rem;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .topbar-logo {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, #14b8a6, #0f766e);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .topbar-logo svg { width: 20px; height: 20px; color: white; }
+    .topbar h1 { font-size: 1.125rem; font-weight: 700; letter-spacing: -0.02em; }
+    .topbar nav { display: flex; gap: 0.25rem; }
+    .topbar nav a {
+      color: #94a3b8;
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+    .topbar nav a:hover { color: white; background: rgba(255,255,255,0.06); }
+    .topbar nav a.active { color: white; background: rgba(20, 184, 166, 0.2); }
+
+    .page {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 4rem;
+    }
+
+    .breadcrumb {
+      font-size: 0.8125rem;
+      color: #64748b;
+      margin-bottom: 1.5rem;
+    }
+    .breadcrumb span { color: #0d9488; font-weight: 500; }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .topbar nav { display: none; }
+    }
+
+    .hero-copy h2 {
+      font-size: 2.25rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: #0f172a;
+    }
+    .hero-copy p {
+      color: #64748b;
+      margin-top: 1rem;
+      line-height: 1.7;
+      font-size: 1.0625rem;
+    }
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: #475569;
+    }
+    .trust-item svg { width: 18px; height: 18px; color: #0d9488; }
+
+    .widget-wrap {
+      position: relative;
+    }
+    .widget-wrap::before {
+      content: '';
+      position: absolute;
+      inset: -20px;
+      background: radial-gradient(ellipse at center, rgba(13, 148, 136, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .code-section {
+      margin-top: 4rem;
+      padding-top: 3rem;
+      border-top: 1px solid #e2e8f0;
+    }
+    .code-section h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 0.5rem;
+    }
+    .code-section p {
+      font-size: 0.875rem;
+      color: #64748b;
+      margin-bottom: 1.25rem;
+    }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 1.5rem 1.75rem;
+      border-radius: 16px;
+      overflow-x: auto;
+      font-size: 0.8125rem;
+      line-height: 1.7;
+      box-shadow: 0 20px 40px -12px rgba(15, 23, 42, 0.25);
+    }
+    code { font-family: 'SF Mono', 'Fira Code', ui-monospace, monospace; }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.75rem;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <div class="topbar-logo">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+        </svg>
+      </div>
+      <h1>Nordic Shield Insurance</h1>
+    </div>
+    <nav>
+      <a href="#">Overview</a>
+      <a href="#">My policies</a>
+      <a href="#" class="active">File a claim</a>
+      <a href="#">Help</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <p class="breadcrumb">Home / Claims / <span>File a new claim</span></p>
+
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <h2>We're here to help you recover quickly</h2>
+        <p>
+          Report your incident in a few guided steps. Most claims receive an initial response within one business day.
+        </p>
+        <div class="trust-row">
+          <div class="trust-item">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            Bank-grade encryption
+          </div>
+          <div class="trust-item">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            Save & continue later
+          </div>
+          <div class="trust-item">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            24/7 claim tracking
+          </div>
+        </div>
+      </div>
+
+      <div class="widget-wrap">
+        <div id="claim-widget"></div>
+      </div>
+    </div>
+
+    <section class="code-section">
+      <h3>Embed on your site</h3>
+      <p>One script tag — configuration loads from your API at runtime.</p>
+      <pre><code>&lt;div id="claim-widget"&gt;&lt;/div&gt;
+&lt;script src="https://cdn.example.com/emil-claim-widget.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  EmilClaimWidget.init({
+    apiUrl: 'https://api.example.com',
+    userId: session.user.id,
+    funnelSlug: 'default',
+    container: '#claim-widget',
+    onSuccess: (id) =&gt; router.push('/claims/' + id),
+  });
+&lt;/script&gt;</code></pre>
+    </section>
+  </main>
+
+  <footer>Demo host site · EMIL Claims Platform</footer>
+
+  <script src="../apps/claim-widget/dist/emil-claim-widget.js"></script>
+  <script>
+    EmilClaimWidget.init({
+      apiUrl: 'http://localhost:3000',
+      userId: 'demo-user-123',
+      funnelSlug: 'default',
+      container: '#claim-widget',
+      onSuccess: function(claimId) { console.log('Claim submitted:', claimId); },
+      onError: function(err) { console.error(err); },
+    });
+  </script>
+</body>
+</html>
